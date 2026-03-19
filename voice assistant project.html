@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>My Voice Assistant</title>
+</head>
+
+<body>
+
+    <h1>suhitha personal Assistant</h1>
+    <button onclick="start()">Speak</button>
+
+    <script>
+        function start() {
+            let recognition = new webkitSpeechRecognition();
+            recognition.onresult = function (event) {
+                let text = event.results[0][0].transcript;
+                speak(" " + text);
+            }
+            recognition.start();
+        }
+
+        function speak(msg) {
+            let speech = new SpeechSynthesisUtterance(msg);
+            window.speechSynthesis.speak(speech);
+        }
+    </script>
+
+</body>
+
+</html>
